@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Java Core Mastery Quiz & Study Guide</title>
+  <meta name="description" content="An interactive, developer-centric study and quiz web application for mastering Java fundamentals. Bilingual Arabic/English with instant solutions and explanations.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rtl"> <!-- Default to Arabic layout since user asked in Arabic, can be toggled to English -->
+  
+  <!-- ─── TOP CREDIT BAR ─── -->
+  <div class="top-credit-bar">
+    <div class="top-credit-content">
+      <span class="badge-icon">👨‍💻</span>
+      <span class="ar-only">برمجة وتطوير: <strong class="credit-highlight">عبدالله جلال</strong></span>
+      <span class="en-only">Programmed & Developed by: <strong class="credit-highlight">Abdullah Jalal</strong></span>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- ─── HEADER ─── -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">J</div>
+        <div class="brand-title">
+          <div class="brand-header-row">
+            <span class="ar-only" style="background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); color: var(--accent-cyan); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; text-shadow: 0 0 8px rgba(0, 242, 254, 0.3);">
+              برمجة عبدالله جلال
+            </span>
+            <h1 class="ar-only">إتقان لغة جافا التفاعلي</h1>
+            <h1 class="en-only">Java Core Mastery</h1>
+          </div>
+          <p class="ar-only">اختبار تفاعلي ودليل دراسي شامل</p>
+          <p class="en-only">Interactive Quiz & Complete Study Guide</p>
+        </div>
+      </div>
+      
+      <!-- Delta University Logo -->
+      <div class="univ-logo-container">
+        <img src="https://apply.deltauniv.edu.eg/assets/images/logo/delta/logo-text-on-dark.svg" alt="شعار جامعة الدلتا للعلوم والتكنولوجيا" class="univ-logo">
+      </div>
+      
+      <div class="controls-group">
+        <!-- Mode switcher -->
+        <div class="mode-selector">
+          <button class="mode-option active" id="btnQuizMode" onclick="setAppMode('quiz')">
+            <span class="ar-only">وضع الاختبار</span>
+            <span class="en-only">Quiz Mode</span>
+          </button>
+          <button class="mode-option" id="btnStudyMode" onclick="setAppMode('study')">
+            <span class="ar-only">وضع الدراسة</span>
+            <span class="en-only">Study Mode</span>
+          </button>
+        </div>
+
+        <!-- Language switcher -->
+        <button class="toggle-btn active" id="btnLangToggle" onclick="toggleLanguage()">
+          🌐 <span class="ar-only">English</span><span class="en-only">عربي</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── DASHBOARD / STATUS PANEL ─── -->
+    <section class="dashboard" id="dashboardSection">
+      <!-- Progress Bar Card -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="ar-only">مستوى التقدم</span>
+          <span class="en-only">Overall Progress</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stat-card progress-stat">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <span class="stat-value" id="statCompleted">0</span>
+          <span class="stat-label">
+            <span class="ar-only">الأسئلة المحلولة</span>
+            <span class="en-only">Questions Solved</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card correct">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <span class="stat-value" id="statCorrect">0</span>
+          <span class="stat-label">
+            <span class="ar-only">إجابات صحيحة</span>
+            <span class="en-only">Correct Answers</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card incorrect">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info">
+          <span class="stat-value" id="statIncorrect">0</span>
+          <span class="stat-label">
+            <span class="ar-only">إجابات خاطئة</span>
+            <span class="en-only">Wrong Answers</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MAIN CONTENT AND SIDEBAR GRID ─── -->
+    <div class="main-grid">
+      
+      <!-- Sidebar Filters -->
+      <aside class="sidebar">
+        <!-- Search bar -->
+        <div class="search-box">
+          <div class="sidebar-section-title">
+            <span class="ar-only">البحث في الأسئلة</span>
+            <span class="en-only">Search Questions</span>
+          </div>
+          <input type="text" class="search-input" id="searchBar" placeholder="البحث بكلمة مفتاحية..." oninput="handleSearch(this.value)">
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <div class="sidebar-section-title">
+            <span class="ar-only">المواضيع البرمجية</span>
+            <span class="en-only">Topics & Modules</span>
+          </div>
+          <ul class="category-list" id="categoryList">
+            <!-- Dynamically populated categories -->
+          </ul>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="reset-btn" onclick="confirmResetProgress()">
+          <span class="ar-only">إعادة تعيين التقدم</span>
+          <span class="en-only">Reset Progress</span>
+        </button>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        
+        <!-- Quiz Mode Card -->
+        <div id="quizContainer">
+          <div class="question-card" id="questionCard">
+            <div class="question-header">
+              <span class="question-category" id="questionCategory">Category</span>
+              <span class="question-number" id="questionNumber">Question 1 of 10</span>
+            </div>
+            
+            <div class="question-text" id="questionText">Question goes here...</div>
+            
+            <!-- Code snippet block (optional, rendered if question contains code) -->
+            <pre class="code-snippet-block" id="codeBlock" style="display: none;">Code snippet goes here...</pre>
+
+            <div class="options-grid" id="optionsGrid">
+              <!-- Dynamically populated options -->
+            </div>
+
+            <div class="card-actions">
+              <div class="nav-buttons">
+                <button class="btn btn-secondary" id="btnPrev" onclick="navigateQuestion(-1)">
+                  <span class="ar-only">السابق</span>
+                  <span class="en-only">Previous</span>
+                </button>
+                <button class="btn btn-secondary" id="btnNext" onclick="navigateQuestion(1)">
+                  <span class="ar-only">التالي</span>
+                  <span class="en-only">Next</span>
+                </button>
+              </div>
+
+              <!-- Required Button to show explanation -->
+              <button class="btn btn-accent" id="btnShowAnswer" onclick="triggerShowExplanation()">
+                💡 
+                <span class="ar-only">عرض الإجابة والتفسير</span>
+                <span class="en-only">Show Answer & Explanation</span>
+              </button>
+            </div>
+
+            <!-- Explanation display card -->
+            <div class="explanation-card" id="explanationCard">
+              <div class="explanation-header">
+                💡 <span class="ar-only">الإجابة والتفسير:</span><span class="en-only">Solution & Explanation:</span>
+              </div>
+              <div class="explanation-text" id="explanationText">Explanation content...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Mode Container (list layout) -->
+        <div id="studyContainer" style="display: none;">
+          <div class="study-list" id="studyList">
+            <!-- Dynamically populated study items -->
+          </div>
+        </div>
+
+        <!-- Quiz Completion Card -->
+        <div class="completion-card" id="completionCard">
+          <div class="completion-icon">🏆</div>
+          <h2 class="completion-title">
+            <span class="ar-only">تهانينا! لقد أكملت الاختبار</span>
+            <span class="en-only">Congratulations! Quiz Completed</span>
+          </h2>
+          <div class="completion-score" id="completionScore">85%</div>
+          <div class="completion-details">
+            <span class="ar-only">لقد أجبت على كافة الأسئلة بنجاح.</span>
+            <span class="en-only">You have successfully answered all selected questions.</span>
+            <br><br>
+            <span class="ar-only">إجمالي الإجابات الصحيحة:</span>
+            <span class="en-only">Correct Answers:</span>
+            <strong id="completionCorrectCount">0</strong>
+          </div>
+          <button class="btn-restart" onclick="restartQuiz()">
+            <span class="ar-only">بدء الاختبار مجدداً</span>
+            <span class="en-only">Restart Quiz</span>
+          </button>
+        </div>
+
+      </main>
+
+    </div>
+
+
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
